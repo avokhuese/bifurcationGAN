@@ -1,52 +1,49 @@
-# 🧠 BifurcationGAN: Time-Series Data Augmentation with Dynamical Systems-Inspired GANs
+# BifurcationGAN — original notebook and pretrained weights
 
-Welcome to the official repository for **BifurcationGAN** and **Oscillatory BifurcationGAN**, two novel generative adversarial architectures designed to synthesize realistic and structurally coherent time-series data by incorporating principles from nonlinear dynamical systems theory — specifically **Hopf bifurcation dynamics**.
+The first implementation of **BifurcationGAN** and **Oscillatory BifurcationGAN**: GANs for time-series augmentation whose generators follow Hopf-bifurcation dynamics, so they can represent both steady and oscillatory regimes and the switch between them.
 
-## 🚀 Overview
+This repository is the exploratory starting point. The maintained, benchmarked code lives in the repositories listed below.
 
-Traditional GANs (e.g., Vanilla GAN, TTS-GAN, SigWGAN, SigcWGAN) face significant challenges when generating time-series data, including:
-- Mode collapse
-- Gradient vanishing
-- Poor long-term temporal dependencies
-- Training instability
+## Contents
 
-**BifurcationGAN** and its enhanced variant **Oscillatory BifurcationGAN** embed bifurcation-aware transformations in the latent space. This enables the generator to simulate oscillatory and nonlinear behaviors common in real-world time-series datasets.
+| File | Purpose |
+|---|---|
+| `Bifurcation_Again.ipynb` | Data loading, Standard GAN, BifurcationGAN, Hopf and oscillatory variants, LSTM-GAN, TTS-GAN, SigWGAN and SigCWGAN baselines; FID, error metrics, Wasserstein and gradient losses; inflection-point and instability analysis |
+| `download_weights.py` | Fetches the pretrained generator/discriminator weights for every model in the notebook |
 
-> These models consistently outperform baseline GANs on reconstruction quality and generative diversity across datasets such as:
-- 🌡️ Jena Climate Temperature
-- 🌱 Plant Sensor Humidity
-- 💱 USDT-USD Cryptocurrency prices
+Datasets used: Jena climate temperature, plant-sensor humidity and USDT–USD prices.
 
----
-
-## 📁 Repository Structure
+## Quick start
 
 ```bash
-.
-├── models/
-│   ├── bifurcation_gan.py         # Core architecture for BifurcationGAN
-│   ├── oscillatory_bifurcation_gan.py # Extended architecture with oscillation loss
-├── utils/
-│   ├── data_loader.py             # Time-series preprocessing and batching
-│   ├── evaluation_metrics.py      # FID, Inception Score, Wasserstein Loss, etc.
-│   ├── bifurcation_dynamics.py    # Hopf bifurcation equations and latent path modeling
-├── train/
-│   ├── train_bifurcation_gan.py   # Training loop for BifurcationGAN
-│   ├── train_oscillatory.py       # Training loop for Oscillatory BifurcationGAN
-├── results/
-│   ├── plots/                     # Training curves and visualization
-│   └── generated_samples/         # Sample outputs from each GAN
-├── datasets/
-│   └── [Your Datasets Here]
-├── README.md
-└── requirements.txt
+git clone https://github.com/avokhuese/bifurcationGAN.git
+cd bifurcationGAN
+pip install torch numpy pandas scipy scikit-learn matplotlib jupyter
+python download_weights.py      # ~26 MB of .pth files from the GitHub release
+jupyter notebook Bifurcation_Again.ipynb
+```
 
+## The BifurcationGAN family
 
+| Repository | What it contains |
+|---|---|
+| [Oscillatory-BifurcationGAN](https://github.com/avokhuese/Oscillatory-BifurcationGAN) | OB-GAN (coupled oscillators + Hopf dynamics), 6 baselines, ablation and training-dynamics studies |
+| [Univariate-BifurcationGAN](https://github.com/avokhuese/Univariate-BifurcationGAN) | BifurcationGAN benchmark on 15 univariate aeon datasets, incl. a Diffusion-TS comparison |
+| [Multivariate-BifurcationGAN](https://github.com/avokhuese/Multivariate-BifurcationGAN) | BifurcationGAN benchmark on 15 multivariate aeon datasets |
+| [bifurcationGAN](https://github.com/avokhuese/bifurcationGAN) | Original exploratory notebook and pretrained weights |
 
-📝 Citation
-If you find this work helpful, please cite:
+## Citation
+
+```bibtex
 @article{victor2025bifurcationgan,
-  title={BifurcationGAN: Dynamical Systems-Inspired Generative Models for Robust Time-Series Augmentation},
-  author={Alexander Okhuese Victor, Muhammad Intizar Ali},
-  year={2025}
+  title  = {BifurcationGAN: Dynamical Systems-Inspired Generative Models for Robust Time-Series Augmentation},
+  author = {Victor, Alexander Okhuese and Ali, Muhammad Intizar},
+  year   = {2025}
 }
+```
+
+The oscillatory extension is published as OB-GAN in the *International Journal of Data Science and Analytics* (2026), [doi:10.1007/s41060-026-01141-6](https://doi.org/10.1007/s41060-026-01141-6).
+
+## Commercial use
+
+The code is released under the licence in this repository. For production use (hosted training, a maintained Python package, privacy/fidelity reporting, or a paid pilot on your own data), contact the author via the [GitHub profile](https://github.com/avokhuese).
