@@ -47,6 +47,6 @@ Traditional GANs (e.g., Vanilla GAN, TTS-GAN, SigWGAN, SigcWGAN) face significan
 If you find this work helpful, please cite:
 @article{victor2025bifurcationgan,
   title={BifurcationGAN: Dynamical Systems-Inspired Generative Models for Robust Time-Series Augmentation},
-  author={Alexander Okhuese Victor, Muhammad Intizar Ali},
+  author={Alexander Okhuese Victor},
   year={2025}
 }
